@@ -15,12 +15,12 @@ fn main() {
         let tx2 = tx1.clone();
 
         let contents = vec!["hi", "from", "the", "future"];
-        let sender1 = send(contents, tx1, Some(1)).await;
+        let sender1 = send(contents, tx1, Some(1));
 
         let contents = vec!["more", "messages", "to", "you"];
-        let sender2 = send(contents, tx2, Some(2)).await;
+        let sender2 = send(contents, tx2, Some(2));
 
-        let receiver = receive(rx).await;
+        let receiver = receive(rx);
 
         trpl::join!(sender1, sender2, receiver);
     })
@@ -35,7 +35,7 @@ fn main() {
 /// # Returns
 ///
 /// An asynchronous future that completes when the receiver has processed all incoming messages.
-async fn receive(mut rx: trpl::Receiver<Message>) -> impl Future<Output = ()> {
+fn receive(mut rx: trpl::Receiver<Message>) -> impl Future<Output = ()> {
     let receiver = async move {
         while let Some(msg) = rx.recv().await {
             let task_descr = if let Some(tx_id) = msg.metadata.tx_id {
@@ -66,7 +66,7 @@ async fn receive(mut rx: trpl::Receiver<Message>) -> impl Future<Output = ()> {
 /// # Panics
 ///
 /// Panics if sending a message fails, which should not happen under normal circumstances.
-async fn send(
+fn send(
     contents: Vec<&str>,
     tx: trpl::Sender<Message>,
     tx_id: Option<u16>,
