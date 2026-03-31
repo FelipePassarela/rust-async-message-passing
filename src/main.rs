@@ -33,6 +33,17 @@ fn main() {
     })
 }
 
+/// Sends a series of messages through the provided channel sender, with a delay between each message.
+///
+/// # Arguments
+///
+/// * `contents` - A vector of string slices representing the messages to be sent.
+/// * `tx` - The channel sender through which the messages will be sent.
+/// * `tx_id` - An identifier for the sender task, used for logging purposes.
+///
+/// # Panics
+///
+/// Panics if sending a message fails, which should not happen under normal circumstances.
 async fn send(
     contents: Vec<&str>,
     tx: trpl::Sender<Message>,
