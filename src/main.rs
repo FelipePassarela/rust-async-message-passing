@@ -31,6 +31,10 @@ fn main() {
 /// # Arguments
 ///
 /// * `rx` - The channel receiver from which messages will be received.
+///
+/// # Returns
+///
+/// An asynchronous future that completes when the receiver has processed all incoming messages.
 async fn receive(mut rx: trpl::Receiver<Message>) -> impl Future<Output = ()> {
     let receiver = async move {
         while let Some(msg) = rx.recv().await {
@@ -54,6 +58,10 @@ async fn receive(mut rx: trpl::Receiver<Message>) -> impl Future<Output = ()> {
 /// * `contents` - A vector of string slices representing the messages to be sent.
 /// * `tx` - The channel sender through which the messages will be sent.
 /// * `tx_id` - An optional identifier for the transaction, used for logging purposes.
+///
+/// # Returns
+///
+/// An asynchronous future that completes when all messages have been sent.
 ///
 /// # Panics
 ///
